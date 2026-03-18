@@ -21,12 +21,40 @@ public class Ultron implements IOthelloAI {
         };
     }
 
-    private UtilMoveDTO maxValue(GameState s, float a, float b, int d) {
-        throw new UnsupportedOperationException("Unimplemented method");
+    private UtilMoveDTO maxValue(GameState s, float α, float β, int d) {
+        if (isCutoff(s, d)) return new UtilMoveDTO(eval(s), null);
+
+        float v = NEGINF;
+        Position move = null;
+        for (Position a : s.legalMoves()) {
+            float v2 = minValue(result(s, a), α, β, d+1).util();
+            if (v2 > v) {
+                v = v2;
+                move = a;
+                α = Math.max(α, v);
+            }
+            if (v >= β) break; // Beta-pruning
+        }
+
+        return new UtilMoveDTO(v, move);
     }
 
-    private UtilMoveDTO minValue(GameState s, float a, float b, int d) {
-        throw new UnsupportedOperationException("Unimplemented method");
+    private UtilMoveDTO minValue(GameState s, float α, float β, int d) {
+        if (isCutoff(s, d)) return new UtilMoveDTO(eval(s), null);
+        
+        float v = POSINF;
+        Position move = null;
+        for (Position a : s.legalMoves()) {
+            float v2 = maxValue(result(s, a), α, β, d+1).util();
+            if (v2 < v) {
+                v = v2;
+                move = a;
+                β = Math.min(β, v);
+            }
+            if (v <= α) break; // Alpha-pruning
+        }
+
+        return new UtilMoveDTO(v, move);
     }
 
     private boolean isCutoff(GameState s, int d) {
