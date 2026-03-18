@@ -5,17 +5,18 @@
  */
 public class Ultron implements IOthelloAI {
 
+    private static final float NEGINF = Float.NEGATIVE_INFINITY;
+    private static final float POSINF = Float.POSITIVE_INFINITY;
+
     private record UtilMoveDTO(float util, Position move) {}
 
     @Override
     public Position decideMove(GameState s) {
         int player = s.getPlayerInTurn();
-        float posInf = Float.POSITIVE_INFINITY;
-        float negInf = Float.NEGATIVE_INFINITY;
 
         return switch (player) {
-            case 1 -> maxValue(s, negInf, posInf, 0).move();
-            case 2 -> minValue(s, negInf, posInf, 0).move();
+            case 1 -> maxValue(s, NEGINF, POSINF, 0).move();
+            case 2 -> minValue(s, NEGINF, POSINF, 0).move();
             default -> throw new IllegalStateException("Player should be 1 or 2, is " + player);
         };
     }
