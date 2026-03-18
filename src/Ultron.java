@@ -36,4 +36,8 @@ public class Ultron implements IOthelloAI {
         throw new UnsupportedOperationException("Unimplemented method");
     }
 
+    private GameState result(GameState s, Position a) {
+        throw new UnsupportedOperationException("Unimplemented method");
+    }
+
 }
