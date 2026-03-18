@@ -9,8 +9,15 @@ public class Ultron implements IOthelloAI {
 
     @Override
     public Position decideMove(GameState s) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'decideMove'");
+        int player = s.getPlayerInTurn();
+        float posInf = Float.POSITIVE_INFINITY;
+        float negInf = Float.NEGATIVE_INFINITY;
+
+        return switch (player) {
+            case 1 -> maxValue(s, negInf, posInf, 0).move();
+            case 2 -> minValue(s, negInf, posInf, 0).move();
+            default -> throw new IllegalStateException("Player should be 1 or 2, is " + player);
+        };
     }
 
     private UtilMoveDTO maxValue(GameState s, float a, float b, int d) {
