@@ -16,6 +16,7 @@ import java.io.IOException;
 public class OthelloGUI extends JComponent implements MouseListener
 {
     static final long 	serialVersionUID = 1234567890;
+	static final String imgPath = "img/";
 	static final int 	imgSize = 100;
 	
 	private GameState state;		// The state of the game
@@ -39,21 +40,21 @@ public class OthelloGUI extends JComponent implements MouseListener
      * @param humanPlayer true if there is a (one) human player
      */
     public OthelloGUI(IOthelloAI ai1, IOthelloAI ai2, int size, boolean humanPlayer) throws IOException{
-   		part = ImageIO.read(new File("imgs/maze.png"));
-    	blackPion = ImageIO.read(new File("imgs/blackPion.png"));
-    	whitePion = ImageIO.read(new File("imgs/whitePion.png"));
-    	background = ImageIO.read(new File("imgs/background.png"));
-    	border_left = ImageIO.read(new File("imgs/border_left.png"));
-    	border_right = ImageIO.read(new File("imgs/border_right.png"));
-    	border_top = ImageIO.read(new File("imgs/border_top.png"));
-    	border_bottom = ImageIO.read(new File("imgs/border_bottom.png"));
-    	corner_left_top = ImageIO.read(new File("imgs/corner_left_top.png"));
-    	corner_left_bottom = ImageIO.read(new File("imgs/corner_left_bottom.png"));
-    	corner_right_top = ImageIO.read(new File("imgs/corner_right_top.png"));
-    	corner_right_bottom = ImageIO.read(new File("imgs/corner_right_bottom.png"));
-    	blackWon = ImageIO.read(new File("imgs/blackWon.png"));
-    	whiteWon = ImageIO.read(new File("imgs/whiteWon.png"));
-    	tie = ImageIO.read(new File("imgs/tie.png"));
+   		part = ImageIO.read(new File(imgPath + "maze.png"));
+    	blackPion = ImageIO.read(new File(imgPath + "blackPion.png"));
+    	whitePion = ImageIO.read(new File(imgPath + "whitePion.png"));
+    	background = ImageIO.read(new File(imgPath + "background.png"));
+    	border_left = ImageIO.read(new File(imgPath + "border_left.png"));
+    	border_right = ImageIO.read(new File(imgPath + "border_right.png"));
+    	border_top = ImageIO.read(new File(imgPath + "border_top.png"));
+    	border_bottom = ImageIO.read(new File(imgPath + "border_bottom.png"));
+    	corner_left_top = ImageIO.read(new File(imgPath + "corner_left_top.png"));
+    	corner_left_bottom = ImageIO.read(new File(imgPath + "corner_left_bottom.png"));
+    	corner_right_top = ImageIO.read(new File(imgPath + "corner_right_top.png"));
+    	corner_right_bottom = ImageIO.read(new File(imgPath + "corner_right_bottom.png"));
+    	blackWon = ImageIO.read(new File(imgPath + "blackWon.png"));
+    	whiteWon = ImageIO.read(new File(imgPath + "whiteWon.png"));
+    	tie = ImageIO.read(new File(imgPath + "tie.png"));
 		
     	this.size = size;
     	this.state = new GameState(size, 1); // Player 1 (human if there is any) goes first

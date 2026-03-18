@@ -89,7 +89,7 @@ public class Othello
         	f.setVisible(true);
         }
         catch (IOException e){
-        	errMsg = "Images not found at " + System.getProperty("user.dir") + "\\imgs";
+        	errMsg = "Images not found at " + System.getProperty("user.dir") + "\\img";
         	err = true;
         }
 
