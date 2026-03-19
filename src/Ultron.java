@@ -65,8 +65,14 @@ public class Ultron implements IOthelloAI {
         throw new UnsupportedOperationException("Unimplemented method");
     }
 
-    private GameState result(GameState s, Position a) {
-        throw new UnsupportedOperationException("Unimplemented method");
+    private static GameState result(GameState s, Position a) {
+        int[][] board = s.getBoard();
+        int player = s.getPlayerInTurn();
+
+        GameState newState = new GameState(board, player);
+        newState.insertToken(a);
+
+        return newState;
     }
 
 }
