@@ -1,7 +1,7 @@
 /**
  * OthelloAI-implementation.
  * @author Oliver Flinck Sheye
- * @version 18.3.2026
+ * @version 24.3.2026
  */
 public class Ultron implements IOthelloAI {
     
